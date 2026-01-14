@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltyCore - Wiki</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+        ☰
+    </button>
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo-link">
+            <img src="logo.png" alt="VoltyCore Logo" class="logo">
+        </a>
+
+        <div class="sidebar-group">
+            <p class="sidebar-group-title">General</p>
+            <a href="index.html" class="nav-link active">Inicio</a>
+            <a href="commands.html" class="nav-link">Comandos</a>
+            <a href="permissions.html" class="nav-link">Permisos</a>
+            <a href="configuration.html" class="nav-link">Configuración</a>
+        </div>
+
+        <div class="sidebar-group">
+            <p class="sidebar-group-title">Enlaces</p>
+            <a href="https://discord.voltymc.net" class="nav-link" target="_blank">Discord</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>VoltyCore - Wiki</h1>
+                <p>Aquí podrás encontrar toda la información sobre VoltyCore.</p>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar comandos, permisos...">
+                <div class="search-results"></div>
+            </div>
+        </header>
+
+        <section>
+            <h2>¿Qué es VoltyCore?</h2>
+            <p><strong>VoltyCore</strong> es un plugin de servidor "All-in-One" diseñado para reemplazar múltiples
+                plugins básicos (EssentialsX, BetterRTP, EssentialsX Spawn, Homes [1.21]...) por una solución única,
+                optimizada y cohesiva. Su
+                objetivo es proporcionar herramientas administrativas potentes y una experiencia de jugador fluida sin
+                sacrificar el rendimiento, además de la fácil instalación.</p>
+            <h2>¿Por qué VoltyCore?</h2>
+
+            
+            <div class="slider-container">
+                <div class="slider-track">
+                    
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M11 15H6L13 1V9H18L11 23V15Z" />
+                            </svg>
+                        </span>
+                        <h3>Rendimiento Extremo</h3>
+                        <p>Escrito en Java 21 moderno, optimizado para evitar lag en operaciones pesadas como
+                            teletransportes masivos o RTP.</p>
+                    </div>
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 17C10.89 17 10 16.1 10 15C10 13.9 10.89 13 12 13C13.11 13 14 13.9 14 15C14 16.1 13.11 17 12 17M18 12C19.11 12 20 12.9 20 14V20C20 21.1 19.11 22 18 22H6C4.89 22 4 21.1 4 20V14C4 12.9 4.89 12 6 12H7V8C7 5.24 9.24 3 12 3C14.76 3 17 5.24 17 8V12H18M9 8V12H15V8C15 6.34 13.66 5 12 5C10.34 5 9 6.34 9 8Z" />
+                            </svg>
+                        </span>
+                        <h3>Economía Segura</h3>
+                        <p>Implementación propia de Vault que previene condiciones de duplicación y errores de dinero.
+                        </p>
+                    </div>
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 9H18V15H6V9M6 19H18V21H6V19M6 5H18V7H6V5M9 11H15V13H9V11Z" />
+                            </svg>
+                        </span>
+                        <h3>Diseño Modular</h3>
+                        <p>¿Ya tienes un plugin de Warps? Desactiva el módulo de Warps de VoltyCore y usa solo lo que
+                            necesitas. 100% Modular.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                            </svg>
+                        </span>
+                        <h3>Sistema de Homes</h3>
+                        <p>Un sistema robusto con su propio menú de creación para que la gestión de hogares de
+                            tus usuarios sea la mejor.</p>
+                    </div>
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.71 5.63L18.37 3.29C18 2.9 17.35 2.9 16.96 3.29L15.13 5.12L18.88 8.87L20.71 7.04C21.1 6.65 21.1 6 20.71 5.63M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25Z" />
+                            </svg>
+                        </span>
+                        <h3>100% Configurable</h3>
+                        <p>Cada mensaje, menú y sonido es editable desde los archivos de configuración. Adapta el plugin
+                            a tu servidor.</p>
+                    </div>
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1M10 17L6 13L7.41 11.59L10 14.17L16.59 7.58L18 9L10 17Z" />
+                            </svg>
+                        </span>
+                        <h3>Admin Tools</h3>
+                        <p>Herramientas avanzadas para moderación: posición de jugadores offline, god mode, flyspeed y
+                            gestión de todo el resto de modulos.</p>
+                    </div>
+
+                    
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M11 15H6L13 1V9H18L11 23V15Z" />
+                            </svg>
+                        </span>
+                        <h3>Rendimiento Extremo</h3>
+                        <p>Escrito en Java 21 moderno, optimizado para evitar lag en operaciones pesadas como
+                            teletransportes masivos o RTP.</p>
+                    </div>
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 17C10.89 17 10 16.1 10 15C10 13.9 10.89 13 12 13C13.11 13 14 13.9 14 15C14 16.1 13.11 17 12 17M18 12C19.11 12 20 12.9 20 14V20C20 21.1 19.11 22 18 22H6C4.89 22 4 21.1 4 20V14C4 12.9 4.89 12 6 12H7V8C7 5.24 9.24 3 12 3C14.76 3 17 5.24 17 8V12H18M9 8V12H15V8C15 6.34 13.66 5 12 5C10.34 5 9 6.34 9 8Z" />
+                            </svg>
+                        </span>
+                        <h3>Economía Segura</h3>
+                        <p>Implementación propia de Vault que previene condiciones de duplicación y errores de dinero.
+                        </p>
+                    </div>
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 9H18V15H6V9M6 19H18V21H6V19M6 5H18V7H6V5M9 11H15V13H9V11Z" />
+                            </svg>
+                        </span>
+                        <h3>Diseño Modular</h3>
+                        <p>¿Ya tienes un plugin de Warps? Desactiva el módulo de Warps de VoltyCore y usa solo lo que
+                            necesitas. 100% Modular.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                            </svg>
+                        </span>
+                        <h3>Sistema de Homes</h3>
+                        <p>Un sistema robusto con su propio menú de creación para que la gestión de hogares de
+                            tus usuarios sea la mejor.</p>
+                    </div>
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.71 5.63L18.37 3.29C18 2.9 17.35 2.9 16.96 3.29L15.13 5.12L18.88 8.87L20.71 7.04C21.1 6.65 21.1 6 20.71 5.63M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25Z" />
+                            </svg>
+                        </span>
+                        <h3>100% Configurable</h3>
+                        <p>Cada mensaje, menú y sonido es editable desde los archivos de configuración. Adapta el plugin
+                            a tu servidor.</p>
+                    </div>
+
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1M10 17L6 13L7.41 11.59L10 14.17L16.59 7.58L18 9L10 17Z" />
+                            </svg>
+                        </span>
+                        <h3>Admin Tools</h3>
+                        <p>Herramientas avanzadas para moderación: posición de jugadores offline, god mode, flyspeed y
+                            gestión de todo el resto de modulos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2>¿Has probado nuestro generador de permisos?</h2>
+            <p>Entendemos que la gestión de permisos suele ser una tarea compleja y tediosa. Por ello, hemos
+                desarrollado un sistema propio diseñado para simplificar la configuración al máximo.</p>
+
+            <a href="generator.html" style="max-width: 180px;" class="btn-generator">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+                <span>Generador</span>
+            </a>
+
+            <h2>Requisitos y Dependencias</h2>
+            <p>Para asegurar el correcto funcionamiento, tu servidor debe cumplir con los siguientes requisitos:</p>
+
+            <ul>
+                <li><strong>Java 21</strong> o superior (Requerido por la arquitectura moderna del plugin).</li>
+                <li><strong>Spigot/Paper 1.20+</strong> (Versiones anteriores no soportadas oficialmente).</li>
+                <li><strong>Vault</strong> (Opcional, pero recomendado para integración con otros plugins de economía).
+                </li>
+                <li><strong>PlaceholderAPI</strong> (Opcional, para usar variables en Scoreboards o Chat).</li>
+            </ul>
+
+            <h2>Instalación</h2>
+            <ol>
+                <li>Descarga el archivo <code>VoltyCore.jar</code>.</li>
+                <li>Colócalo en la carpeta <code>/plugins</code> de tu servidor.</li>
+                <li>Instala <strong>Vault</strong> si planeas usar la economía.</li>
+                <li>Reinicia el servidor (No uses /reload).</li>
+                <li>Configura los archivos en <code>/plugins/VoltyCore/config.yml</code> a tu gusto.</li>
+            </ol>
+
+            <div
+                style="margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card);">
+                <p style="margin: 0; color: var(--text-main);"><strong>¿Listo para empezar?</strong> Revisa la lista de
+                    <a href="commands.html" style="text-decoration: underline;">Comandos</a> para
+                    ver qué puedes hacer.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Developed by <a href="https://lutukisolo.site" class="footer-link"
+                    target="_blank">LutukiSolo</a> for VoltyMC. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltyCore - Configuración</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+    ☰
+  </button>
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo-link">
+      <img src="logo.png" alt="VoltyCore Logo" class="logo">
+    </a>
+
+    <div class="sidebar-group">
+      <p class="sidebar-group-title">General</p>
+      <a href="index.html" class="nav-link">Inicio</a>
+      <a href="commands.html" class="nav-link">Comandos</a>
+      <a href="permissions.html" class="nav-link">Permisos</a>
+      <a href="configuration.html" class="nav-link active">Configuración</a>
+    </div>
+
+    <div class="sidebar-group">
+      <p class="sidebar-group-title">Enlaces</p>
+      <a href="https://discord.voltymc.net" class="nav-link" target="_blank">Discord</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header>
+      <div>
+        <h1>Archivos de Configuración</h1>
+        <p>Contenido auténtico de los archivos en <code>/plugins/VoltyCore/</code>.</p>
+      </div>
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar comandos, permisos...">
+      </div>
+    </header>
+
+    <h2>config.yml</h2>
+    <pre><span class="cmt"># ======================================================
+#                 VoltyCore Configuration
+# ======================================================</span>
+
+<span class="cmt"># Enable or disable specific commands</span>
+<span class="key">commands:</span>
+  <span class="cmt"># Gamemodes</span>
+  <span class="key">gmc:</span> <span class="bool">true</span>
+  <span class="key">gms:</span> <span class="bool">true</span>
+  <span class="key">gmsp:</span> <span class="bool">true</span>
+  <span class="key">gma:</span> <span class="bool">true</span>
+
+  <span class="cmt"># Economy</span>
+  <span class="key">bal:</span> <span class="bool">true</span>
+  <span class="key">eco:</span> <span class="bool">true</span>
+  <span class="key">pay:</span> <span class="bool">true</span>
+
+  <span class="cmt"># Teleport</span>
+  <span class="key">spawn:</span> <span class="bool">true</span>
+  <span class="key">setspawn:</span> <span class="bool">true</span>
+  <span class="key">back:</span> <span class="bool">true</span>
+  <span class="key">otp:</span> <span class="bool">true</span> <span class="cmt"># Teleport to offline player</span>
+  <span class="key">tpa:</span> <span class="bool">true</span>
+  <span class="key">tpahere:</span> <span class="bool">true</span>
+  <span class="key">tpaccept:</span> <span class="bool">true</span>
+  <span class="key">tpadeny:</span> <span class="bool">true</span>
+  <span class="key">tpacancel:</span> <span class="bool">true</span>
+  <span class="key">tpatoggle:</span> <span class="bool">true</span>
+  <span class="key">tphere:</span> <span class="bool">true</span>
+
+  <span class="cmt"># Inventories/Utils</span>
+  <span class="key">anvil:</span> <span class="bool">true</span>
+  <span class="key">cartographytable:</span> <span class="bool">true</span>
+  <span class="key">grindstone:</span> <span class="bool">true</span>
+  <span class="key">smithtable:</span> <span class="bool">true</span>
+  <span class="key">craft:</span> <span class="bool">true</span>
+  <span class="key">disposal:</span> <span class="bool">true</span>
+  <span class="key">skull:</span> <span class="bool">true</span>
+  <span class="key">hat:</span> <span class="bool">true</span>
+
+  <span class="cmt"># Restoration</span>
+  <span class="key">feed:</span> <span class="bool">true</span>
+  <span class="key">eat:</span> <span class="bool">true</span>
+  <span class="key">heal:</span> <span class="bool">true</span>
+
+  <span class="cmt"># Admin/Fun</span>
+  <span class="key">sudo:</span> <span class="bool">true</span>
+  <span class="key">ptime:</span> <span class="bool">true</span>
+  <span class="key">thor:</span> <span class="bool">true</span>
+  <span class="key">fly:</span> <span class="bool">true</span>
+  <span class="key">flyspeed:</span> <span class="bool">true</span>
+  <span class="key">god:</span> <span class="bool">true</span>
+  <span class="key">ci:</span> <span class="bool">true</span>
+  <span class="key">day:</span> <span class="bool">true</span>
+  <span class="key">night:</span> <span class="bool">true</span>
+  <span class="key">sun:</span> <span class="bool">true</span>
+  <span class="key">rain:</span> <span class="bool">true</span>
+  <span class="key">voltycore:</span> <span class="bool">true</span>
+  
+<span class="cmt"># ======================================================
+#                     Modules
+# ======================================================</span>
+<span class="key">modules:</span>
+  <span class="key">homes:</span> <span class="bool">true</span>
+  <span class="key">warps:</span> <span class="bool">true</span>
+  <span class="key">rtp:</span> <span class="bool">true</span>
+
+<span class="cmt"># ======================================================
+#                    Settings
+# ======================================================</span>
+
+<span class="cmt"># Thor Command</span>
+<span class="key">thor-damage:</span> <span class="num">5.0</span> <span class="cmt"># Damage dealt by the lightning</span>
+
+<span class="cmt"># ======================================================
+#                     Data
+# ======================================================</span>
+<span class="cmt"># Spawn location will be saved here automatically by /setspawn</span>
+<span class="key">spawn:</span>
+  <span class="key">world:</span> <span class="str">"world"</span>
+  <span class="key">x:</span> <span class="num">0.0</span>
+  <span class="key">y:</span> <span class="num">64.0</span>
+  <span class="key">z:</span> <span class="num">0.0</span>
+  <span class="key">yaw:</span> <span class="num">0.0</span>
+  <span class="key">pitch:</span> <span class="num">0.0</span></pre>
+
+    <h2>config-rtp.yml</h2>
+    <pre><span class="key">settings:</span>
+  <span class="key">cooldown:</span> <span class="num">60</span>
+  <span class="key">warmup:</span> <span class="num">5</span>
+<span class="key">prices:</span>
+  <span class="key">world:</span> <span class="num">0.0</span>
+  <span class="key">nether:</span> <span class="num">500.0</span>
+  <span class="key">end:</span> <span class="num">1500.0</span>
+<span class="key">sounds:</span>
+  <span class="key">countdown:</span>
+    <span class="key">- sound:</span> <span class="str">"minecraft:block.portal.trigger"</span>
+      <span class="key">volume:</span> <span class="num">0.5</span>
+      <span class="key">pitch:</span> <span class="num">0.8</span>
+  <span class="key">cancel:</span>
+    <span class="key">- stop:</span> <span class="str">"minecraft:block.portal.trigger"</span>
+    <span class="key">- sound:</span> <span class="str">"minecraft:block.glass.break"</span>
+      <span class="key">volume:</span> <span class="num">1.0</span>
+      <span class="key">pitch:</span> <span class="num">1.0</span>
+  <span class="key">success:</span>
+    <span class="key">- sound:</span> <span class="str">"minecraft:block.portal.travel"</span>
+      <span class="key">volume:</span> <span class="num">0.5</span>
+      <span class="key">pitch:</span> <span class="num">1.0</span>
+    <span class="key">- sound:</span> <span class="str">"minecraft:block.note_block.pling"</span>
+      <span class="key">volume:</span> <span class="num">1.0</span>
+      <span class="key">pitch:</span> <span class="num">2.0</span>
+<span class="key">locations:</span> {}</pre>
+
+    <h2>config-homes.yml</h2>
+    <pre><span class="cmt"># ======================================================
+#                 VoltyCore Homes Config
+# ======================================================</span>
+
+<span class="cmt"># Limits settings</span>
+<span class="key">limits:</span>
+  <span class="key">default:</span> <span class="num">3</span>
+  <span class="cmt"># Permission: voltycore.homes.limit.&lt;group&gt;</span>
+  <span class="key">groups:</span>
+    <span class="key">vip:</span> <span class="num">5</span>
+    <span class="key">mvp:</span> <span class="num">10</span>
+    <span class="key">admin:</span> <span class="num">100</span>
+
+<span class="cmt"># Default Settings</span>
+<span class="key">defaults:</span>
+  <span class="key">icon:</span> <span class="str">RED_BED</span>
+
+<span class="cmt"># GUI Settings</span>
+<span class="key">gui:</span>
+  <span class="key">set-home:</span>
+    <span class="key">title:</span> <span class="str">"&8Create Home"</span>
+    <span class="key">edit-title:</span> <span class="str">"&eEditing: &f%name%"</span>
+    <span class="key">size:</span> <span class="num">27</span>
+    <span class="key">items:</span>
+      <span class="key">name:</span>
+        <span class="key">material:</span> <span class="str">NAME_TAG</span>
+        <span class="key">name:</span> <span class="str">"&eSet Name"</span>
+        <span class="key">lore:</span>
+          <span class="key">-</span> <span class="str">"&7Current: &f%name%"</span>
+          <span class="key">-</span> <span class="str">"&7Click to change"</span>
+        <span class="key">slot:</span> <span class="num">11</span>
+      <span class="key">icon:</span>
+        <span class="key">material:</span> <span class="str">ITEM_FRAME</span>
+        <span class="key">name:</span> <span class="str">"&eSet Icon"</span>
+        <span class="key">lore:</span>
+          <span class="key">-</span> <span class="str">"&7Current: &f%icon%"</span>
+          <span class="key">-</span> <span class="str">"&7Click to change"</span>
+        <span class="key">slot:</span> <span class="num">13</span>
+      <span class="key">location:</span>
+        <span class="key">material:</span> <span class="str">COMPASS</span>
+        <span class="key">name:</span> <span class="str">"&eSet Location"</span>
+        <span class="key">lore:</span>
+          <span class="key">-</span> <span class="str">"&7Current: &f%location%"</span>
+          <span class="key">-</span> <span class="str">"&7Click to update to current pos"</span>
+        <span class="key">slot:</span> <span class="num">15</span>
+      <span class="key">share:</span>
+        <span class="key">material:</span> <span class="str">PLAYER_HEAD</span>
+        <span class="key">name:</span> <span class="str">"&eShare Home"</span>
+        <span class="key">lore:</span>
+          <span class="key">-</span> <span class="str">"&7Shared with: &f%shared%"</span>
+          <span class="key">-</span> <span class="str">"&7Click to add player"</span>
+        <span class="key">slot:</span> <span class="num">17</span>
+      <span class="key">confirm:</span>
+        <span class="key">material:</span> <span class="str">LIME_STAINED_GLASS_PANE</span>
+        <span class="key">name:</span> <span class="str">"&a&lVF CONFIRM"</span>
+        <span class="key">slot:</span> <span class="num">22</span>
+      <span class="key">cancel:</span>
+        <span class="key">material:</span> <span class="str">RED_STAINED_GLASS_PANE</span>
+        <span class="key">name:</span> <span class="str">"&cCancel"</span>
+        <span class="key">slot:</span> <span class="num">26</span>
+      <span class="key">delete:</span>
+        <span class="key">material:</span> <span class="str">TNT</span>
+        <span class="key">name:</span> <span class="str">"&c&lDELETE HOME"</span>
+        <span class="key">slot:</span> <span class="num">4</span>
+      <span class="key">delete-confirm:</span>
+        <span class="key">material:</span> <span class="str">RED_WOOL</span>
+        <span class="key">name:</span> <span class="str">"&c&lCONFIRM DELETE?"</span>
+        <span class="key">lore:</span>
+          <span class="key">-</span> <span class="str">"&7Click again to delete permanently"</span>
+          <span class="key">-</span> <span class="str">"&7Close or click elsewhere to cancel"</span>
+
+  <span class="key">home-list:</span>
+    <span class="key">title:</span> <span class="str">"&8Your Homes"</span>
+    <span class="key">admin-title:</span> <span class="str">"&eEditing homes of: &f%player%"</span>
+    <span class="key">size:</span> <span class="num">54</span>
+    <span class="cmt"># Format of individual home items</span>
+    <span class="key">home-item:</span>
+      <span class="key">name:</span> <span class="str">"&e%name%"</span>
+      <span class="key">lore:</span>
+        <span class="key">-</span> <span class="str">"&7World: &f%world%"</span>
+        <span class="key">-</span> <span class="str">"&7X: &f%x% &7Y: &f%y% &7Z: &f%z%"</span>
+        <span class="key">-</span> <span class="str">"&7Shared with: &f%shared_count% players"</span>
+        <span class="key">-</span> <span class="str">""</span>
+        <span class="key">-</span> <span class="str">"&eLeft-Click to Teleport"</span>
+        <span class="key">-</span> <span class="str">"&eRight-Click to Edit"</span>
+    <span class="key">items:</span>
+      <span class="key">back:</span>
+        <span class="key">material:</span> <span class="str">ARROW</span>
+        <span class="key">name:</span> <span class="str">"&cBack"</span>
+        <span class="key">slot:</span> <span class="num">45</span>
+      <span class="key">next:</span>
+        <span class="key">material:</span> <span class="str">ARROW</span>
+        <span class="key">name:</span> <span class="str">"&aNext"</span>
+        <span class="key">slot:</span> <span class="num">53</span>
+
+  <span class="key">shared-homes:</span>
+    <span class="key">title:</span> <span class="str">"&8Shared Homes"</span>
+    <span class="key">size:</span> <span class="num">54</span>
+    <span class="key">home-item:</span>
+      <span class="key">name:</span> <span class="str">"&e%name%"</span>
+      <span class="key">lore:</span>
+        <span class="key">-</span> <span class="str">"&7Owner: &f%owner%"</span>
+        <span class="key">-</span> <span class="str">"&7Location: &f%world%, %x%, %y%, %z%"</span>
+        <span class="key">-</span> <span class="str">""</span>
+        <span class="key">-</span> <span class="str">"&eClick to Teleport"</span>
+    <span class="key">items:</span>
+      <span class="key">back:</span>
+        <span class="key">material:</span> <span class="str">ARROW</span>
+        <span class="key">name:</span> <span class="str">"&cBack"</span>
+        <span class="key">slot:</span> <span class="num">45</span>
+      <span class="key">next:</span>
+        <span class="key">material:</span> <span class="str">ARROW</span>
+        <span class="key">name:</span> <span class="str">"&aNext"</span>
+        <span class="key">slot:</span> <span class="num">53</span></pre>
+
+    <h2>config-warps.yml</h2>
+    <pre><span class="cmt"># ======================================================
+#                 VoltyCore Warps Config
+# ======================================================</span>
+
+<span class="cmt"># GUI Settings</span>
+<span class="key">gui:</span>
+  <span class="key">title:</span> <span class="str">'&8Server Warps'</span>
+  <span class="key">size:</span> <span class="num">54</span>
+<span class="key">warps:</span>
+  <span class="key">spawn:</span>
+    <span class="key">world:</span> <span class="str">world</span>
+    <span class="key">x:</span> <span class="num">203.15323546108988</span>
+    <span class="key">y:</span> <span class="num">64.0</span>
+    <span class="key">z:</span> <span class="num">1496.687432766816</span>
+    <span class="key">yaw:</span> <span class="num">65.33276</span>
+    <span class="key">pitch:</span> <span class="num">10.05222</span>
+    <span class="key">icon:</span> <span class="str">PAPER</span>
+    <span class="key">base64:</span> <span class="str">none</span>
+    <span class="key">slot:</span> <span class="num">4</span>
+    <span class="key">permission:</span> <span class="str">'none'</span>
+    <span class="key">title:</span> <span class="str">'&e&lspawn'</span> <span class="cmt"># You can use %title% to use the title of the warp</span>
+    <span class="key">description:</span> 
+      <span class="key">-</span> <span class="str">'&7This is a exempre warp description'</span>
+      <span class="key">-</span> <span class="str">'&f'</span>
+      <span class="key">-</span> <span class="str">'&a¡Click here to teleport!'</span>
+  <span class="key">warp1:</span>
+    <span class="key">world:</span> <span class="str">world</span>
+    <span class="key">x:</span> <span class="num">203.15323546108988</span>
+    <span class="key">y:</span> <span class="num">64.0</span>
+    <span class="key">z:</span> <span class="num">1496.687432766816</span>
+    <span class="key">yaw:</span> <span class="num">65.33276</span>
+    <span class="key">pitch:</span> <span class="num">10.05222</span>
+    <span class="key">icon:</span> <span class="str">PLAYER_HEAD</span>
+    <span class="key">base64:</span> <span class="str">"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmJiYWU2ZGY5OWRjODJiZWFmNDlkMDY0ZGY3NGExYmJjMTVlOGUzNzY1MzMyNzY5MTJjOGM4ZmU1OWNiNGY0In19fQ=="</span>
+    <span class="key">slot:</span> <span class="num">13</span>
+    <span class="key">permission:</span> <span class="str">voltycore.warp.warp1</span>
+    <span class="key">title:</span> <span class="str">'&e&lwarp1'</span> <span class="cmt"># You can use %title% to use the title of the warp</span>
+    <span class="key">description:</span> 
+      <span class="key">-</span> <span class="str">'&7This is a exempre warp description'</span>
+      <span class="key">-</span> <span class="str">'&f'</span>
+      <span class="key">-</span> <span class="str">'&a¡Click here to teleport!'</span></pre>
+
+    <footer>
+      <p>&copy; 2026 Developed by <a href="https://lutukisolo.site" class="footer-link" target="_blank">LutukiSolo</a>
+        for VoltyMC. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

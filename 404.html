@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - VoltyCore</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #09090b;
+            --bg-sidebar: #050505;
+            --bg-card: #18181b;
+            --bg-code: #101012;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-link: #cbd5e1;
+            --accent: #4ade80;
+            --accent-hover: #22c55e;
+            --border: #27272a;
+            --border-hover: #3f3f46;
+            --font-main: 'Avenir', 'Avenir Next', 'Segoe UI', Inter, system-ui, sans-serif;
+            --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+        }
+
+        .cmd-table th,
+        .cmd-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cmd-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cmd-table th {
+            background: transparent;
+            font-weight: 600;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-link);
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--text-main);
+        }
+
+        .sidebar {
+            width: 17.5rem;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .logo-link {
+            display: block;
+            width: 100%;
+            margin-bottom: 2rem;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .logo {
+            display: inline-block;
+            max-width: 9.375rem;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .sidebar-group {
+            margin-top: 1.5rem;
+        }
+
+        .sidebar-group-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            padding-left: 0.8rem;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            padding: 0.6rem 0.8rem;
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-radius: 6px;
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .nav-link.active {
+            background: rgba(74, 222, 128, 0.15);
+            color: var(--accent);
+            font-weight: 600;
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.05);
+        }
+
+        .main-content {
+            margin-left: 17.5rem;
+            padding: 3rem 5rem;
+            flex: 1;
+            width: calc(100% - 17.5rem);
+            max-width: 1400px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            gap: 2rem;
+        }
+
+        header div:first-child h1 {
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        header div:first-child p {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .search-container {
+            position: relative;
+            width: 20rem;
+            flex-shrink: 0;
+        }
+
+        #searchInput {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.75rem 1rem 0.75rem 2.8rem;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 12px center;
+            background-size: 1.2rem;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
+        }
+
+        .btn-generator {
+            background: var(--accent);
+            color: #0f172a;
+            padding: 0.75rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-md);
+            white-space: nowrap;
+            height: 100%;
+        }
+
+        .btn-generator:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(74, 222, 128, 0.4);
+            color: #fff;
+        }
+
+        .search-results {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .result-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            display: block;
+            transition: background 0.15s;
+        }
+
+        .result-item:hover {
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .result-title {
+            color: var(--accent);
+            font-family: var(--font-code);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .result-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .type-cmd,
+        .type-perm {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .type-cmd {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--accent);
+        }
+
+        .type-perm {
+            background: rgba(250, 204, 21, 0.2);
+            color: #facc15;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            color: #fff;
+            margin: 3.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2 svg {
+            width: 32px;
+            height: 32px;
+            color: var(--accent);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin: 2rem 0 1rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        ul,
+        ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        .slider-track {
+            display: flex;
+            gap: 2rem;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+            padding-left: 2rem;
+        }
+
+        .slider-container:hover .slider-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            min-width: 20rem;
+            max-width: 20rem;
+            flex-shrink: 0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .feature-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .cmd-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .cmd-table th {
+            background: transparent;
+            color: #fff;
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        .cmd-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+            vertical-align: top;
+            font-size: 0.95rem;
+        }
+
+        .cmd-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cmd-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .perm-group-title {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 3.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-left: 0;
+            border-left: none;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .perm-list {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .perm-item {
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.2s ease;
+        }
+
+        .perm-item:last-child {
+            border-bottom: none;
+        }
+
+        .perm-item:hover {
+            background-color: rgba(74, 222, 128, 0.08) !important;
+            cursor: pointer;
+        }
+
+        .perm-node {
+            font-family: var(--font-code);
+            color: var(--accent);
+            font-weight: 600;
+            background: rgba(74, 222, 128, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: inline-block;
+            align-self: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .perm-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        td code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--accent);
+            font-family: var(--font-code);
+            font-size: 0.9em;
+            display: inline-block;
+            margin: 2px 0;
+        }
+
+        .cmd-alias {
+            color: var(--text-muted);
+            font-size: 0.85em;
+        }
+
+        pre {
+            background: var(--bg-code);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            color: #a5b3ce;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: var(--font-code);
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--accent);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            border: none;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        .key {
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+
+        .str {
+            color: #a5d6ff;
+        }
+
+        .num {
+            color: #facc15;
+        }
+
+        .bool {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .cmt {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(24, 24, 27, 0.95);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .toast-icon {
+            display: inline-block;
+            color: var(--accent);
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            flex-shrink: 0;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #fff;
+        }
+
+        footer a {
+            color: var(--accent);
+        }
+
+        #page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s;
+            visibility: visible;
+        }
+
+        #page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(74, 222, 128, 0.2);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 200;
+            background: var(--accent);
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            color: #0f172a;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(74, 222, 128, 0.4);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.5);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 2rem;
+                width: 100%;
+            }
+
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+
+            .search-container {
+                width: 100%;
+            }
+
+            .cmd-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (min-width: 1600px) {
+            html {
+                font-size: 20px;
+            }
+        }
+
+        /* 404 Specific Styles */
+        .error-container {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 50vh;
+        }
+
+        .error-code {
+            font-size: 8rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(74, 222, 128, 0.2);
+        }
+
+        .error-title {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .error-desc {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #0f172a;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 1.05rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-home:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(74, 222, 128, 0.4);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+        ☰
+    </button>
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo-link">
+            <img src="logo.png" alt="VoltyCore Logo" class="logo">
+        </a>
+
+        <div class="sidebar-group">
+            <p class="sidebar-group-title">General</p>
+            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="commands.html" class="nav-link">Comandos</a>
+            <a href="permissions.html" class="nav-link">Permisos</a>
+            <a href="configuration.html" class="nav-link">Configuración</a>
+        </div>
+
+        <div class="sidebar-group">
+            <p class="sidebar-group-title">Enlaces</p>
+            <a href="https://discord.voltymc.net" class="nav-link" target="_blank">Discord</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>VoltyCore - Wiki</h1>
+                <p>Aquí podrás encontrar toda la información sobre VoltyCore.</p>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar comandos, permisos...">
+                <div class="search-results"></div>
+            </div>
+        </header>
+
+        <section class="error-container">
+            <div class="error-code">404</div>
+            <h2 class="error-title" style="border: none; margin: 0; padding: 0;">Página no encontrada</h2>
+            <p class="error-desc">Parece que te has perdido en el vacío. La página que buscas no existe o ha sido
+                movida.</p>
+            <a href="index.html" class="btn-home">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Volver al Inicio
+            </a>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Developed by <a href="https://lutukisolo.site" class="footer-link"
+                    target="_blank">LutukiSolo</a> for VoltyMC. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script>
+        const searchData = [
+            { id: "cmd-home", title: "/home", desc: "Teletransporarse a una casa", type: "cmd", url: "commands.html#cmd-home", aliases: "/homes" },
+            { id: "cmd-sethome", title: "/sethome", desc: "Establecer casa", type: "cmd", url: "commands.html#cmd-sethome", aliases: "/createhome" },
+            { id: "cmd-adminhome", title: "/adminhome", desc: "Gestionar casas de otros", type: "cmd", url: "commands.html#cmd-adminhome" },
+            { id: "cmd-sharedhomes", title: "/sharedhomes", desc: "Ver casas compartidas", type: "cmd", url: "commands.html#cmd-sharedhomes" },
+            { id: "cmd-warps", title: "/warps", desc: "Menú de warps", type: "cmd", url: "commands.html#cmd-warps", aliases: "/warp" },
+            { id: "cmd-adminwarp", title: "/adminwarp", desc: "Gestionar warps", type: "cmd", url: "commands.html#cmd-adminwarp" },
+            { id: "cmd-spawn", title: "/spawn", desc: "Ir al spawn", type: "cmd", url: "commands.html#cmd-spawn" },
+            { id: "cmd-setspawn", title: "/setspawn", desc: "Setear spawn global", type: "cmd", url: "commands.html#cmd-setspawn" },
+            { id: "cmd-back", title: "/back", desc: "Volver atrás", type: "cmd", url: "commands.html#cmd-back" },
+            { id: "cmd-rtp", title: "/rtp", desc: "Teletransporte aleatorio", type: "cmd", url: "commands.html#cmd-rtp" },
+            { id: "cmd-adminrtp", title: "/adminrtp", desc: "Configurar RTP", type: "cmd", url: "commands.html#cmd-adminrtp" },
+            { id: "cmd-otp", title: "/otp", desc: "TP a desconectados", type: "cmd", url: "commands.html#cmd-otp", aliases: "/offlinetp" },
+            { id: "cmd-tpa", title: "/tpa", desc: "Solicitar TPA", type: "cmd", url: "commands.html#cmd-tpa" },
+            { id: "cmd-tpahere", title: "/tpahere", desc: "Solicitar TPAHere", type: "cmd", url: "commands.html#cmd-tpahere" },
+            { id: "cmd-tphere", title: "/tphere", desc: "TP forzado hacia ti", type: "cmd", url: "commands.html#cmd-tphere", aliases: "/s" },
+            { id: "cmd-tpaccept", title: "/tpaccept", desc: "Aceptar TP", type: "cmd", url: "commands.html#cmd-tpaccept" },
+            { id: "cmd-tpadeny", title: "/tpadeny", desc: "Denegar TP", type: "cmd", url: "commands.html#cmd-tpadeny" },
+            { id: "cmd-tpacancel", title: "/tpacancel", desc: "Cancelar TP", type: "cmd", url: "commands.html#cmd-tpacancel" },
+            { id: "cmd-tpatoggle", title: "/tpatoggle", desc: "Toggle solicitudes TP", type: "cmd", url: "commands.html#cmd-tpatoggle" },
+            { id: "cmd-bal", title: "/bal", desc: "Ver saldo", type: "cmd", url: "commands.html#cmd-bal", aliases: "/balance, /money" },
+            { id: "cmd-pay", title: "/pay", desc: "Pagar dinero", type: "cmd", url: "commands.html#cmd-pay" },
+            { id: "cmd-eco", title: "/eco", desc: "Admin economía", type: "cmd", url: "commands.html#cmd-eco" },
+            { id: "cmd-anvil", title: "/anvil", desc: "Abrir yunque", type: "cmd", url: "commands.html#cmd-anvil" },
+            { id: "cmd-craft", title: "/craft", desc: "Abrir mesa crafteo", type: "cmd", url: "commands.html#cmd-craft", aliases: "/wb, /workbench" },
+            { id: "cmd-grindstone", title: "/grindstone", desc: "Abrir afiladora", type: "cmd", url: "commands.html#cmd-grindstone" },
+            { id: "cmd-smithtable", title: "/smithtable", desc: "Abrir mesa herrería", type: "cmd", url: "commands.html#cmd-smithtable" },
+            { id: "cmd-cartographytable", title: "/cartographytable", desc: "Abrir cartografía", type: "cmd", url: "commands.html#cmd-cartographytable" },
+            { id: "cmd-disposal", title: "/disposal", desc: "Abrir basurero", type: "cmd", url: "commands.html#cmd-disposal", aliases: "/trash" },
+            { id: "cmd-hat", title: "/hat", desc: "Poner item de sombrero", type: "cmd", url: "commands.html#cmd-hat" },
+            { id: "cmd-skull", title: "/skull", desc: "Conseguir cabeza", type: "cmd", url: "commands.html#cmd-skull" },
+            { id: "cmd-fly", title: "/fly", desc: "Modo vuelo", type: "cmd", url: "commands.html#cmd-fly" },
+            { id: "cmd-flyspeed", title: "/flyspeed", desc: "Velocidad vuelo", type: "cmd", url: "commands.html#cmd-flyspeed" },
+            { id: "cmd-god", title: "/god", desc: "Modo dios", type: "cmd", url: "commands.html#cmd-god" },
+            { id: "cmd-heal", title: "/heal", desc: "Curar vida", type: "cmd", url: "commands.html#cmd-heal" },
+            { id: "cmd-feed", title: "/feed", desc: "Rellenar hambre", type: "cmd", url: "commands.html#cmd-feed", aliases: "/eat" },
+            { id: "cmd-ci", title: "/ci", desc: "Limpiar inventario", type: "cmd", url: "commands.html#cmd-ci" },
+            { id: "cmd-ptime", title: "/ptime", desc: "Tiempo personal", type: "cmd", url: "commands.html#cmd-ptime" },
+            { id: "cmd-day", title: "/day", desc: "Hacer de día", type: "cmd", url: "commands.html#cmd-day", aliases: "/night" },
+            { id: "cmd-sun", title: "/sun", desc: "Poner sol", type: "cmd", url: "commands.html#cmd-sun", aliases: "/rain" },
+            { id: "cmd-thor", title: "/thor", desc: "Rayo de Thor", type: "cmd", url: "commands.html#cmd-thor", aliases: "/lightning" },
+            { id: "cmd-sudo", title: "/sudo", desc: "Forzar comando", type: "cmd", url: "commands.html#cmd-sudo" },
+            { id: "cmd-voltycore", title: "/voltycore reload", desc: "Recargar plugin", type: "cmd", url: "commands.html#cmd-voltycore", aliases: "/vc" },
+            { id: "cmd-gmc", title: "/gmc", desc: "Modo Creativo", type: "cmd", url: "commands.html#cmd-gmc" },
+            { id: "cmd-gms", title: "/gms", desc: "Modo Survival", type: "cmd", url: "commands.html#cmd-gms" },
+            { id: "cmd-gma", title: "/gma", desc: "Modo Aventura", type: "cmd", url: "commands.html#cmd-gma" },
+            { id: "cmd-gmsp", title: "/gmsp", desc: "Modo Espectador", type: "cmd", url: "commands.html#cmd-gmsp" },
+            { id: "perm-admin", title: "voltycore.admin", desc: "Permiso global (OP)", type: "perm", url: "permissions.html#perm-admin" },
+            { id: "perm-voltycore", title: "voltycore.command.voltycore", desc: "Comando principal", type: "perm", url: "permissions.html#perm-voltycore" },
+            { id: "perm-sudo", title: "voltycore.command.sudo", desc: "Uso de /sudo", type: "perm", url: "permissions.html#perm-sudo" },
+            { id: "perm-home", title: "voltycore.command.home", desc: "Uso de /home", type: "perm", url: "permissions.html#perm-home" },
+            { id: "perm-sethome", title: "voltycore.command.sethome", desc: "Uso de /sethome", type: "perm", url: "permissions.html#perm-sethome" },
+            { id: "perm-adminhome", title: "voltycore.command.adminhome", desc: "Admin homes", type: "perm", url: "permissions.html#perm-adminhome" },
+            { id: "perm-sharedhomes", title: "voltycore.command.sharedhomes", desc: "Homes compartidas", type: "perm", url: "permissions.html#perm-sharedhomes" },
+            { id: "perm-homes-limit-group", title: "voltycore.homes.limit.<group>", desc: "Límites de homes", type: "perm", url: "permissions.html#perm-homes-limit-group" },
+            { id: "perm-homes-limit-admin", title: "voltycore.homes.limit.admin", desc: "Bypass límite homes", type: "perm", url: "permissions.html#perm-homes-limit-admin" },
+            { id: "perm-warps", title: "voltycore.command.warps", desc: "Uso de /warps", type: "perm", url: "permissions.html#perm-warps" },
+            { id: "perm-adminwarp", title: "voltycore.command.adminwarp", desc: "Admin warps", type: "perm", url: "permissions.html#perm-adminwarp" },
+            { id: "perm-rtp", title: "voltycore.command.rtp", desc: "Uso de /rtp", type: "perm", url: "permissions.html#perm-rtp" },
+            { id: "perm-adminrtp", title: "voltycore.command.adminrtp", desc: "Admin RTP", type: "perm", url: "permissions.html#perm-adminrtp" },
+            { id: "perm-spawn", title: "voltycore.command.spawn", desc: "Uso de /spawn", type: "perm", url: "permissions.html#perm-spawn" },
+            { id: "perm-setspawn", title: "voltycore.command.setspawn", desc: "Setear Spawn", type: "perm", url: "permissions.html#perm-setspawn" },
+            { id: "perm-back", title: "voltycore.command.back", desc: "Uso de /back", type: "perm", url: "permissions.html#perm-back" },
+            { id: "perm-back-passive", title: "voltycore.back", desc: "Guardar death location", type: "perm", url: "permissions.html#perm-back-passive" },
+            { id: "perm-otp", title: "voltycore.command.otp", desc: "Uso de /otp", type: "perm", url: "permissions.html#perm-otp" },
+            { id: "perm-tpa", title: "voltycore.command.tpa", desc: "Uso de /tpa", type: "perm", url: "permissions.html#perm-tpa" },
+            { id: "perm-tpahere", title: "voltycore.command.tpahere", desc: "Uso de /tpahere", type: "perm", url: "permissions.html#perm-tpahere" },
+            { id: "perm-tphere", title: "voltycore.command.tphere", desc: "Uso de /tphere", type: "perm", url: "permissions.html#perm-tphere" },
+            { id: "perm-tpaccept", title: "voltycore.command.tpaccept", desc: "Uso de /tpaccept", type: "perm", url: "permissions.html#perm-tpaccept" },
+            { id: "perm-tpadeny", title: "voltycore.command.tpadeny", desc: "Uso de /tpadeny", type: "perm", url: "permissions.html#perm-tpadeny" },
+            { id: "perm-tpacancel", title: "voltycore.command.tpacancel", desc: "Uso de /tpacancel", type: "perm", url: "permissions.html#perm-tpacancel" },
+            { id: "perm-tpatoggle", title: "voltycore.command.tpatoggle", desc: "Uso de /tpatoggle", type: "perm", url: "permissions.html#perm-tpatoggle" },
+            { id: "perm-bal", title: "voltycore.command.bal", desc: "Uso de /bal", type: "perm", url: "permissions.html#perm-bal" },
+            { id: "perm-bal-others", title: "voltycore.command.balance.others", desc: "Ver saldo otros", type: "perm", url: "permissions.html#perm-bal-others" },
+            { id: "perm-pay", title: "voltycore.command.pay", desc: "Uso de /pay", type: "perm", url: "permissions.html#perm-pay" },
+            { id: "perm-eco", title: "voltycore.command.eco", desc: "Uso de /eco", type: "perm", url: "permissions.html#perm-eco" },
+            { id: "perm-anvil", title: "voltycore.command.anvil", desc: "Uso de /anvil", type: "perm", url: "permissions.html#perm-anvil" },
+            { id: "perm-craft", title: "voltycore.command.craft", desc: "Uso de /craft", type: "perm", url: "permissions.html#perm-craft" },
+            { id: "perm-grindstone", title: "voltycore.command.grindstone", desc: "Uso de /grindstone", type: "perm", url: "permissions.html#perm-grindstone" },
+            { id: "perm-smithtable", title: "voltycore.command.smithtable", desc: "Uso de /smithtable", type: "perm", url: "permissions.html#perm-smithtable" },
+            { id: "perm-cartographytable", title: "voltycore.command.cartographytable", desc: "Uso de /cartographytable", type: "perm", url: "permissions.html#perm-cartographytable" },
+            { id: "perm-disposal", title: "voltycore.command.disposal", desc: "Uso de /disposal", type: "perm", url: "permissions.html#perm-disposal" },
+            { id: "perm-hat", title: "voltycore.command.hat", desc: "Uso de /hat", type: "perm", url: "permissions.html#perm-hat" },
+            { id: "perm-skull", title: "voltycore.command.skull", desc: "Uso de /skull", type: "perm", url: "permissions.html#perm-skull" },
+            { id: "perm-fly", title: "voltycore.command.fly", desc: "Uso de /fly", type: "perm", url: "permissions.html#perm-fly" },
+            { id: "perm-fly-others", title: "voltycore.fly.others", desc: "Fly a otros", type: "perm", url: "permissions.html#perm-fly-others" },
+            { id: "perm-flyspeed", title: "voltycore.command.flyspeed", desc: "Uso de /flyspeed", type: "perm", url: "permissions.html#perm-flyspeed" },
+            { id: "perm-god", title: "voltycore.command.god", desc: "Uso de /god", type: "perm", url: "permissions.html#perm-god" },
+            { id: "perm-god-others", title: "voltycore.god.others", desc: "God a otros", type: "perm", url: "permissions.html#perm-god-others" },
+            { id: "perm-heal", title: "voltycore.command.heal", desc: "Uso de /heal", type: "perm", url: "permissions.html#perm-heal" },
+            { id: "perm-heal-others", title: "voltycore.command.heal.others", desc: "Heal a otros", type: "perm", url: "permissions.html#perm-heal-others" },
+            { id: "perm-feed", title: "voltycore.command.feed", desc: "Uso de /feed", type: "perm", url: "permissions.html#perm-feed" },
+            { id: "perm-feed-others", title: "voltycore.command.feed.others", desc: "Feed a otros", type: "perm", url: "permissions.html#perm-feed-others" },
+            { id: "perm-ci", title: "voltycore.command.ci", desc: "Uso de /ci", type: "perm", url: "permissions.html#perm-ci" },
+            { id: "perm-ci-others", title: "voltycore.ci.others", desc: "Clear Inv a otros", type: "perm", url: "permissions.html#perm-ci-others" },
+            { id: "perm-ptime", title: "voltycore.command.ptime", desc: "Tiempo personal", type: "perm", url: "permissions.html#perm-ptime" },
+            { id: "perm-time", title: "voltycore.time", desc: "Tiempo global", type: "perm", url: "permissions.html#perm-time" },
+            { id: "perm-weather", title: "voltycore.weather", desc: "Clima global", type: "perm", url: "permissions.html#perm-weather" },
+            { id: "perm-thor", title: "voltycore.command.thor", desc: "Uso de /thor", type: "perm", url: "permissions.html#perm-thor" },
+            { id: "perm-gmc", title: "voltycore.command.gmc", desc: "Uso de /gmc", type: "perm", url: "permissions.html#perm-gmc" },
+            { id: "perm-gm-creative", title: "voltycore.gamemode.creative", desc: "Permiso Creativo", type: "perm", url: "permissions.html#perm-gm-creative" },
+            { id: "perm-gms", title: "voltycore.command.gms", desc: "Uso de /gms", type: "perm", url: "permissions.html#perm-gms" },
+            { id: "perm-gm-survival", title: "voltycore.gamemode.survival", desc: "Permiso Survival", type: "perm", url: "permissions.html#perm-gm-survival" },
+            { id: "perm-gma", title: "voltycore.command.gma", desc: "Uso de /gma", type: "perm", url: "permissions.html#perm-gma" },
+            { id: "perm-gm-adventure", title: "voltycore.gamemode.adventure", desc: "Permiso Aventura", type: "perm", url: "permissions.html#perm-gm-adventure" },
+            { id: "perm-gmsp", title: "voltycore.command.gmsp", desc: "Uso de /gmsp", type: "perm", url: "permissions.html#perm-gmsp" },
+            { id: "perm-gm-spectator", title: "voltycore.gamemode.spectator", desc: "Permiso Espectador", type: "perm", url: "permissions.html#perm-gm-spectator" },
+            { id: "perm-gm-others", title: "voltycore.gamemode.others", desc: "Gamemode a otros", type: "perm", url: "permissions.html#perm-gm-others" },
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggle = document.createElement('button');
+            mobileToggle.className = 'mobile-toggle';
+            mobileToggle.innerHTML = '☰';
+            document.body.appendChild(mobileToggle);
+            const sidebar = document.querySelector('.sidebar');
+            const mainContent = document.querySelector('.main-content');
+            const overlay = document.createElement('div');
+            overlay.style.position = 'fixed';
+            overlay.style.top = '0';
+            overlay.style.left = '0';
+            overlay.style.width = '100%';
+            overlay.style.height = '100%';
+            overlay.style.backgroundColor = 'rgba(0,0,0,0.5)';
+            overlay.style.zIndex = '90';
+            overlay.style.display = 'none';
+            overlay.style.opacity = '0';
+            overlay.style.transition = 'opacity 0.3s';
+            document.body.appendChild(overlay);
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('open');
+                if (sidebar.classList.contains('open')) {
+                    overlay.style.display = 'block';
+                    setTimeout(() => overlay.style.opacity = '1', 10);
+                    mobileToggle.innerHTML = '✕';
+                } else {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => overlay.style.display = 'none', 300);
+                    mobileToggle.innerHTML = '☰';
+                }
+            }
+            mobileToggle.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPath || (currentPath === '404.html' && href === 'index.html')) {
+                    // No active state for 404, or maybe index? strict match implies no active
+                }
+            });
+
+            const searchInput = document.getElementById('searchInput');
+            const searchContainer = document.querySelector('.search-container');
+            const resultsContainer = document.createElement('div');
+            resultsContainer.className = 'search-results';
+            searchContainer.appendChild(resultsContainer);
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                resultsContainer.innerHTML = '';
+                if (query.length < 2) {
+                    resultsContainer.classList.remove('active');
+                    return;
+                }
+                const matches = searchData.filter(item => item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || item.id.includes(query) || (item.aliases && item.aliases.toLowerCase().includes(query)));
+                if (matches.length > 0) {
+                    matches.slice(0, 8).forEach(match => {
+                        const div = document.createElement('a');
+                        div.className = 'result-item';
+                        div.href = match.url;
+                        const typeClass = match.type === 'cmd' ? 'type-cmd' : 'type-perm';
+                        const typeLabel = match.type === 'cmd' ? 'CMD' : 'PERM';
+                        let aliasInfo = '';
+                        if (match.aliases && match.aliases.toLowerCase().includes(query) && !match.title.toLowerCase().includes(query)) {
+                            aliasInfo = ` <span style="font-size:0.75em; color:var(--text-muted);">(Alias: ${match.aliases})</span>`;
+                        }
+                        div.innerHTML = ` <div class="result-title"> ${match.title} <span class="result-type ${typeClass}">${typeLabel}</span> ${aliasInfo} </div> <div class="result-desc">${match.desc}</div> `;
+                        resultsContainer.appendChild(div);
+                    });
+                    resultsContainer.classList.add('active');
+                } else {
+                    const noRes = document.createElement('div');
+                    noRes.className = 'result-item';
+                    noRes.style.cursor = 'default';
+                    noRes.innerHTML = `<span style="color: var(--text-muted)">No se encontraron resultados</span>`;
+                    resultsContainer.appendChild(noRes);
+                    resultsContainer.classList.add('active');
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!searchContainer.contains(e.target)) {
+                    resultsContainer.classList.remove('active');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement !== searchInput) {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+            });
+
+            const loader = document.createElement('div');
+            loader.id = 'page-loader';
+            loader.innerHTML = '<div class="spinner"></div>';
+            document.body.appendChild(loader);
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 500);
+            });
+            document.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (href && !href.startsWith('#') && !href.startsWith('http') && !link.target) {
+                        e.preventDefault();
+                        loader.classList.remove('hidden');
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 400);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

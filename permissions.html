@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltyCore - Permisos</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+        ☰
+    </button>
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo-link">
+            <img src="logo.png" alt="VoltyCore Logo" class="logo">
+        </a>
+
+        <div class="sidebar-group">
+            <p class="sidebar-group-title">General</p>
+            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="commands.html" class="nav-link">Comandos</a>
+            <a href="permissions.html" class="nav-link active">Permisos</a>
+            <a href="configuration.html" class="nav-link">Configuración</a>
+        </div>
+
+        <div class="sidebar-group">
+            <p class="sidebar-group-title">Enlaces</p>
+            <a href="https://discord.voltymc.net" class="nav-link" target="_blank">Discord</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div style="flex: 1;">
+                <h1>Permisos</h1>
+                <p>Lista de nodos de permiso para configurar rangos y accesos.</p>
+            </div>
+
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Buscar comandos, permisos...">
+                </div>
+
+                <a href="generator.html" class="btn-generator">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    <span>Generador</span>
+                </a>
+            </div>
+        </header>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+            </svg>
+            Administración Global
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-admin">
+                <div class="perm-node">voltycore.admin</div>
+                <div class="perm-desc">Permiso comodín. Da acceso a TODAS las funciones del plugin.</div>
+            </div>
+            <div class="perm-item" id="perm-voltycore">
+                <div class="perm-node">voltycore.command.voltycore</div>
+                <div class="perm-desc">Acceso al comando principal y reload.</div>
+            </div>
+            <div class="perm-item" id="perm-sudo">
+                <div class="perm-node">voltycore.command.sudo</div>
+                <div class="perm-desc">Usar /sudo para forzar acciones.</div>
+            </div>
+        </div>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            Homes (Hogares)
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-home">
+                <div class="perm-node">voltycore.command.home</div>
+                <div class="perm-desc">Usar /home.</div>
+            </div>
+            <div class="perm-item" id="perm-sethome">
+                <div class="perm-node">voltycore.command.sethome</div>
+                <div class="perm-desc">Usar /sethome.</div>
+            </div>
+            <div class="perm-item" id="perm-adminhome">
+                <div class="perm-node">voltycore.command.adminhome</div>
+                <div class="perm-desc">Gestionar homes de otros usuarios.</div>
+            </div>
+            <div class="perm-item" id="perm-sharedhomes">
+                <div class="perm-node">voltycore.command.sharedhomes</div>
+                <div class="perm-desc">Acceder a homes compartidas.</div>
+            </div>
+            <div class="perm-item" id="perm-homes-limit-group">
+                <div class="perm-node">voltycore.homes.limit.&lt;grupo&gt;</div>
+                <div class="perm-desc">Definir límite de homes según config (ej. vip, admin).</div>
+            </div>
+            <div class="perm-item" id="perm-homes-limit-admin">
+                <div class="perm-node">voltycore.homes.limit.admin</div>
+                <div class="perm-desc">Bypass del límite de homes.</div>
+            </div>
+        </div>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z" />
+            </svg>
+            Warps & RTP
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-warps">
+                <div class="perm-node">voltycore.command.warps</div>
+                <div class="perm-desc">Acceder al menú de warps.</div>
+            </div>
+            <div class="perm-item" id="perm-adminwarp">
+                <div class="perm-node">voltycore.command.adminwarp</div>
+                <div class="perm-desc">Crear/Borrar warps.</div>
+            </div>
+            <div class="perm-item" id="perm-rtp">
+                <div class="perm-node">voltycore.command.rtp</div>
+                <div class="perm-desc">Usar random teleport.</div>
+            </div>
+            <div class="perm-item" id="perm-adminrtp">
+                <div class="perm-node">voltycore.command.adminrtp</div>
+                <div class="perm-desc">Configurar puntos RTP.</div>
+            </div>
+        </div>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M8 12.0001L14.4142 12.0001L11.7071 9.29295L13.1213 7.87874L18.2426 13.0001L13.1213 18.1214L11.7071 16.7072L14.4142 14.0001L6 14.0001V22.0001H4V12.0001C4 9.79092 5.79086 8.00005 8 8.00005H17.0001V6.00005L21.0001 10.0001L17.0001 14.0001V12.0001H8Z" />
+            </svg>
+            Teletransporte Básico y TPA
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-spawn">
+                <div class="perm-node">voltycore.command.spawn</div>
+                <div class="perm-desc">Ir al spawn.</div>
+            </div>
+            <div class="perm-item" id="perm-setspawn">
+                <div class="perm-node">voltycore.command.setspawn</div>
+                <div class="perm-desc">Definir el spawn.</div>
+            </div>
+            <div class="perm-item" id="perm-back">
+                <div class="perm-node">voltycore.command.back</div>
+                <div class="perm-desc">Usar comando /back.</div>
+            </div>
+            <div class="perm-item" id="perm-back-passive">
+                <div class="perm-node">voltycore.back</div>
+                <div class="perm-desc">Permite guardar la ubicación al morir/tp.</div>
+            </div>
+            <div class="perm-item" id="perm-otp">
+                <div class="perm-node">voltycore.command.otp</div>
+                <div class="perm-desc">TP a offline players.</div>
+            </div>
+            <div class="perm-item" id="perm-tpa">
+                <div class="perm-node">voltycore.command.tpa</div>
+                <div class="perm-desc">Enviar solicitud TPA.</div>
+            </div>
+            <div class="perm-item" id="perm-tpahere">
+                <div class="perm-node">voltycore.command.tpahere</div>
+                <div class="perm-desc">Enviar solicitud TPAHere.</div>
+            </div>
+            <div class="perm-item" id="perm-tphere">
+                <div class="perm-node">voltycore.command.tphere</div>
+                <div class="perm-desc">Forzar TP hacia ti (sin solicitud).</div>
+            </div>
+            <div class="perm-item" id="perm-tpaccept">
+                <div class="perm-node">voltycore.command.tpaccept</div>
+                <div class="perm-desc">Aceptar TP.</div>
+            </div>
+            <div class="perm-item" id="perm-tpadeny">
+                <div class="perm-node">voltycore.command.tpadeny</div>
+                <div class="perm-desc">Rechazar TP.</div>
+            </div>
+            <div class="perm-item" id="perm-tpacancel">
+                <div class="perm-node">voltycore.command.tpacancel</div>
+                <div class="perm-desc">Cancelar TP enviado.</div>
+            </div>
+            <div class="perm-item" id="perm-tpatoggle">
+                <div class="perm-node">voltycore.command.tpatoggle</div>
+                <div class="perm-desc">Ignorar solicitudes entrantes.</div>
+            </div>
+        </div>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12.5 10c0-1.65-1.35-3-3-3s-3 1.35-3 3c0 .55.15 1.06.41 1.5h5.18c.26-.44.41-.95.41-1.5zM21 10.12h-6.78l2.74-2.74c1.62-.2 2.92-1.39 3.26-2.94C20.57 4.19 20.32 4 20.08 4c-.16 0-.31.06-.43.18L13 10.83V20h8c1.1 0 2-.9 2-2v-6c0-1.1-.9-2-2-1.88zM6.5 13c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z" />
+            </svg>
+            Economía
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-bal">
+                <div class="perm-node">voltycore.command.bal</div>
+                <div class="perm-desc">Ver saldo propio.</div>
+            </div>
+            <div class="perm-item" id="perm-bal-others">
+                <div class="perm-node">voltycore.command.balance.others</div>
+                <div class="perm-desc">Ver saldo de otros.</div>
+            </div>
+            <div class="perm-item" id="perm-pay">
+                <div class="perm-node">voltycore.command.pay</div>
+                <div class="perm-desc">Pagar a otros.</div>
+            </div>
+            <div class="perm-item" id="perm-eco">
+                <div class="perm-node">voltycore.command.eco</div>
+                <div class="perm-desc">Administrar economía (Admin).</div>
+            </div>
+        </div>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" />
+            </svg>
+            Utilidades e Inventarios
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-anvil">
+                <div class="perm-node">voltycore.command.anvil</div>
+                <div class="perm-desc">Abrir yunque.</div>
+            </div>
+            <div class="perm-item" id="perm-craft">
+                <div class="perm-node">voltycore.command.craft</div>
+                <div class="perm-desc">Abrir mesa crafteo.</div>
+            </div>
+            <div class="perm-item" id="perm-grindstone">
+                <div class="perm-node">voltycore.command.grindstone</div>
+                <div class="perm-desc">Abrir afiladora.</div>
+            </div>
+            <div class="perm-item" id="perm-smithtable">
+                <div class="perm-node">voltycore.command.smithtable</div>
+                <div class="perm-desc">Abrir mesa herrería.</div>
+            </div>
+            <div class="perm-item" id="perm-cartographytable">
+                <div class="perm-node">voltycore.command.cartographytable</div>
+                <div class="perm-desc">Abrir mesa cartografía.</div>
+            </div>
+            <div class="perm-item" id="perm-disposal">
+                <div class="perm-node">voltycore.command.disposal</div>
+                <div class="perm-desc">Abrir basurero.</div>
+            </div>
+            <div class="perm-item" id="perm-hat">
+                <div class="perm-node">voltycore.command.hat</div>
+                <div class="perm-desc">Usar comando /hat.</div>
+            </div>
+            <div class="perm-item" id="perm-skull">
+                <div class="perm-node">voltycore.command.skull</div>
+                <div class="perm-desc">Usar comando /skull.</div>
+            </div>
+        </div>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+            </svg>
+            Poderes y Vuelo
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-fly">
+                <div class="perm-node">voltycore.command.fly</div>
+                <div class="perm-desc">Comando /fly propio.</div>
+            </div>
+            <div class="perm-item" id="perm-fly-others">
+                <div class="perm-node">voltycore.fly.others</div>
+                <div class="perm-desc">/fly a otros.</div>
+            </div>
+            <div class="perm-item" id="perm-flyspeed">
+                <div class="perm-node">voltycore.command.flyspeed</div>
+                <div class="perm-desc">Cambiar velocidad vuelo.</div>
+            </div>
+            <div class="perm-item" id="perm-god">
+                <div class="perm-node">voltycore.command.god</div>
+                <div class="perm-desc">Comando God propio.</div>
+            </div>
+            <div class="perm-item" id="perm-god-others">
+                <div class="perm-node">voltycore.god.others</div>
+                <div class="perm-desc">God a otros.</div>
+            </div>
+            <div class="perm-item" id="perm-heal">
+                <div class="perm-node">voltycore.command.heal</div>
+                <div class="perm-desc">Curarse uno mismo.</div>
+            </div>
+            <div class="perm-item" id="perm-heal-others">
+                <div class="perm-node">voltycore.command.heal.others</div>
+                <div class="perm-desc">Curar a otros.</div>
+            </div>
+            <div class="perm-item" id="perm-feed">
+                <div class="perm-node">voltycore.command.feed</div>
+                <div class="perm-desc">Alimentarse uno mismo.</div>
+            </div>
+            <div class="perm-item" id="perm-feed-others">
+                <div class="perm-node">voltycore.command.feed.others</div>
+                <div class="perm-desc">Alimentar a otros.</div>
+            </div>
+            <div class="perm-item" id="perm-ci">
+                <div class="perm-node">voltycore.command.ci</div>
+                <div class="perm-desc">Limpiar inventario propio.</div>
+            </div>
+            <div class="perm-item" id="perm-ci-others">
+                <div class="perm-node">voltycore.ci.others</div>
+                <div class="perm-desc">Limpiar inventario ajeno.</div>
+            </div>
+        </div>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 9c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg>
+            Tiempo y Clima
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-ptime">
+                <div class="perm-node">voltycore.command.ptime</div>
+                <div class="perm-desc">Cambiar hora personal.</div>
+            </div>
+            <div class="perm-item" id="perm-time">
+                <div class="perm-node">voltycore.time</div>
+                <div class="perm-desc">Cambiar hora global (/day, /night).</div>
+            </div>
+            <div class="perm-item" id="perm-weather">
+                <div class="perm-node">voltycore.weather</div>
+                <div class="perm-desc">Cambiar clima global (/sun, /rain).</div>
+            </div>
+            <div class="perm-item" id="perm-thor">
+                <div class="perm-node">voltycore.command.thor</div>
+                <div class="perm-desc">Usar el rayo de Thor.</div>
+            </div>
+        </div>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S19.67 9 20.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+            </svg>
+            Gamemodes
+        </h2>
+        <div class="perm-list">
+            <div class="perm-item" id="perm-gmc">
+                <div class="perm-node">voltycore.command.gmc</div>
+                <div class="perm-desc">Acceso a /gmc (Creativo).</div>
+            </div>
+            <div class="perm-item" id="perm-gm-creative">
+                <div class="perm-node">voltycore.gamemode.creative</div>
+                <div class="perm-desc">Permiso base creativo.</div>
+            </div>
+            <div class="perm-item" id="perm-gms">
+                <div class="perm-node">voltycore.command.gms</div>
+                <div class="perm-desc">Acceso a /gms (Survival).</div>
+            </div>
+            <div class="perm-item" id="perm-gm-survival">
+                <div class="perm-node">voltycore.gamemode.survival</div>
+                <div class="perm-desc">Permiso base survival.</div>
+            </div>
+            <div class="perm-item" id="perm-gma">
+                <div class="perm-node">voltycore.command.gma</div>
+                <div class="perm-desc">Acceso a /gma (Aventura).</div>
+            </div>
+            <div class="perm-item" id="perm-gm-adventure">
+                <div class="perm-node">voltycore.gamemode.adventure</div>
+                <div class="perm-desc">Permiso base aventura.</div>
+            </div>
+            <div class="perm-item" id="perm-gmsp">
+                <div class="perm-node">voltycore.command.gmsp</div>
+                <div class="perm-desc">Acceso a /gmsp (Espectador).</div>
+            </div>
+            <div class="perm-item" id="perm-gm-spectator">
+                <div class="perm-node">voltycore.gamemode.spectator</div>
+                <div class="perm-desc">Permiso base espectador.</div>
+            </div>
+            <div class="perm-item" id="perm-gm-others">
+                <div class="perm-node">voltycore.gamemode.others</div>
+                <div class="perm-desc">Cambiar gamemode a otros jugadores.</div>
+            </div>
+        </div>
+        <footer>
+            <p>&copy; 2026 Developed by <a href="https://lutukisolo.site" class="footer-link"
+                    target="_blank">LutukiSolo</a> for VoltyMC. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

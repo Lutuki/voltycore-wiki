@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltyCore - Comandos</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+        ☰
+    </button>
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo-link">
+            <img src="logo.png" alt="VoltyCore Logo" class="logo">
+        </a>
+
+        <div class="sidebar-group">
+            <p class="sidebar-group-title">General</p>
+            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="commands.html" class="nav-link active">Comandos</a>
+            <a href="permissions.html" class="nav-link">Permisos</a>
+            <a href="configuration.html" class="nav-link">Configuración</a>
+        </div>
+
+        <div class="sidebar-group">
+            <p class="sidebar-group-title">Enlaces</p>
+            <a href="https://discord.voltymc.net" class="nav-link" target="_blank">Discord</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Comandos</h1>
+                <p>Referencia completa de comandos para jugadores y administradores.</p>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar comandos, permisos...">
+            </div>
+        </header>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            Hogares (Homes)
+        </h2>
+        <table class="cmd-table">
+            <tr>
+                <th width="25%">Comando</th>
+                <th width="35%">Uso</th>
+                <th>Descripción</th>
+            </tr>
+            <tr id="cmd-home">
+                <td>
+                    <code>/home</code><br>
+                    <code class="cmd-alias">/homes</code>
+                </td>
+                <td>/home [nombre]</td>
+                <td>Teletransporarse a una casa o abrir menú.</td>
+            </tr>
+            <tr id="cmd-sethome">
+                <td>
+                    <code>/sethome</code><br>
+                    <code class="cmd-alias">/createhome</code>
+                </td>
+                <td>/sethome [nombre]</td>
+                <td>Establecer un punto de casa aquí.</td>
+            </tr>
+            <tr id="cmd-adminhome">
+                <td><code>/adminhome</code></td>
+                <td>/adminhome &lt;usuario&gt; [list|tp|delete|set]</td>
+                <td>Gestionar casas de otros jugadores.</td>
+            </tr>
+            <tr id="cmd-sharedhomes">
+                <td><code>/sharedhomes</code></td>
+                <td>/sharedhomes</td>
+                <td>Ver casas compartidas contigo.</td>
+            </tr>
+        </table>
+
+        <h2>
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" />
+            </svg>
+            Teletransporte & Warps
+        </h2>
+        <table class="cmd-table">
+            <tr>
+                <th width="25%">Comando</th>
+                <th width="35%">Uso</th>
+                <th>Descripción</th>
+            </tr>
+            <tr id="cmd-warps">
+                <td>
+                    <code>/warps</code><br>
+                    <code class="cmd-alias">/warp</code>
+                </td>
+                <td>/warps [nombre]</td>
+                <td>Abrir menú de warps o ir a uno.</td>
+            </tr>
+            <tr id="cmd-adminwarp">
+                <td><code>/adminwarp</code></td>
+                <td>/adminwarp &lt;create|delete|set|tp|list&gt;</td>
+                <td>Crear y gestionar warps del servidor.</td>
+            </tr>
+            <tr id="cmd-spawn">
+                <td><code>/spawn</code></td>
+                <td>/spawn</td>
+                <td>Teletransportarse al spawn del mundo.</td>
+            </tr>
+            <tr id="cmd-setspawn">
+                <td><code>/setspawn</code></td>
+                <td>/setspawn</td>
+                <td>Establecer el punto de spawn global.</td>
+            </tr>
+            <tr id="cmd-back">
+                <td><code>/back</code></td>
+                <td>/back</td>
+                <td>Volver a la ubicación anterior.</td>
+            </tr>
+            <tr id="cmd-rtp">
+                <td><code>/rtp</code></td>
+                <td>/rtp [region]</td>
+                <td>Teletransporte aleatorio (mundo, nether, etc).</td>
+            </tr>
+            <tr id="cmd-adminrtp">
+                <td><code>/adminrtp</code></td>
+                <td>/adminrtp set [region]</td>
+                <td>Añadir puntos de aparición RTP.</td>
+            </tr>
+            <tr id="cmd-otp">
+                <td>
+                    <code>/otp</code><br>
+                    <code class="cmd-alias">/offlinetp</code>
+                </td>
+                <td>/otp &lt;jugador&gt;</td>
+                <td>Teletransportarse a la última ubicación de un offline.</td>
+            </tr>
+        </table>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M8 12.0001L14.4142 12.0001L11.7071 9.29295L13.1213 7.87874L18.2426 13.0001L13.1213 18.1214L11.7071 16.7072L14.4142 14.0001L6 14.0001V22.0001H4V12.0001C4 9.79092 5.79086 8.00005 8 8.00005H17.0001V6.00005L21.0001 10.0001L17.0001 14.0001V12.0001H8Z" />
+            </svg>
+            Solicitudes de TP (TPA)
+        </h2>
+        <table class="cmd-table">
+            <tr>
+                <th width="25%">Comando</th>
+                <th width="35%">Uso</th>
+                <th>Descripción</th>
+            </tr>
+            <tr id="cmd-tpa">
+                <td><code>/tpa</code></td>
+                <td>/tpa &lt;jugador&gt;</td>
+                <td>Solicitar ir hacia un jugador.</td>
+            </tr>
+            <tr id="cmd-tpahere">
+                <td><code>/tpahere</code></td>
+                <td>/tpahere &lt;jugador&gt;</td>
+                <td>Solicitar que un jugador venga a ti.</td>
+            </tr>
+            <tr id="cmd-tphere">
+                <td>
+                    <code>/tphere</code><br>
+                    <code class="cmd-alias">/s</code>
+                </td>
+                <td>/tphere &lt;jugador&gt;</td>
+                <td>Forzar teletransporte de jugador a ti.</td>
+            </tr>
+            <tr id="cmd-tpaccept">
+                <td><code>/tpaccept</code></td>
+                <td>/tpaccept</td>
+                <td>Aceptar solicitud pendiente.</td>
+            </tr>
+            <tr id="cmd-tpadeny">
+                <td><code>/tpadeny</code></td>
+                <td>/tpadeny</td>
+                <td>Rechazar solicitud.</td>
+            </tr>
+            <tr id="cmd-tpacancel">
+                <td><code>/tpacancel</code></td>
+                <td>/tpacancel</td>
+                <td>Cancelar solicitud enviada.</td>
+            </tr>
+            <tr id="cmd-tpatoggle">
+                <td><code>/tpatoggle</code></td>
+                <td>/tpatoggle</td>
+                <td>Activar/Desactivar recibir solicitudes.</td>
+            </tr>
+        </table>
+
+        <h2>
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12.5 10c0-1.65-1.35-3-3-3s-3 1.35-3 3c0 .55.15 1.06.41 1.5h5.18c.26-.44.41-.95.41-1.5zM21 10.12h-6.78l2.74-2.74c1.62-.2 2.92-1.39 3.26-2.94C20.57 4.19 20.32 4 20.08 4c-.16 0-.31.06-.43.18L13 10.83V20h8c1.1 0 2-.9 2-2v-6c0-1.1-.9-2-2-1.88zM6.5 13c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z" />
+            </svg>
+            Economía
+        </h2>
+        <table class="cmd-table">
+            <tr>
+                <th width="25%">Comando</th>
+                <th width="35%">Uso</th>
+                <th>Descripción</th>
+            </tr>
+            <tr id="cmd-bal">
+                <td>
+                    <code>/bal</code><br>
+                    <code class="cmd-alias">/balance</code><br>
+                    <code class="cmd-alias">/money</code>
+                </td>
+                <td>/bal [jugador]</td>
+                <td>Consultar saldo propio o ajeno.</td>
+            </tr>
+            <tr id="cmd-pay">
+                <td><code>/pay</code></td>
+                <td>/pay &lt;jugador&gt; &lt;cantidad&gt;</td>
+                <td>Transferir dinero a otro usuario.</td>
+            </tr>
+            <tr id="cmd-eco">
+                <td><code>/eco</code></td>
+                <td>/eco &lt;give|take|set|reset&gt;</td>
+                <td>Gestión administrativa de saldos.</td>
+            </tr>
+        </table>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" />
+            </svg>
+            Utilidades & Inventarios
+        </h2>
+        <table class="cmd-table">
+            <tr>
+                <th width="25%">Comando</th>
+                <th width="35%">Uso</th>
+                <th>Descripción</th>
+            </tr>
+            <tr id="cmd-anvil">
+                <td><code>/anvil</code></td>
+                <td>/anvil</td>
+                <td>Abrir yunque virtual.</td>
+            </tr>
+            <tr id="cmd-craft">
+                <td>
+                    <code>/craft</code><br>
+                    <code class="cmd-alias">/wb</code><br>
+                    <code class="cmd-alias">/workbench</code>
+                </td>
+                <td>/craft</td>
+                <td>Abrir mesa de trabajo.</td>
+            </tr>
+            <tr id="cmd-grindstone">
+                <td><code>/grindstone</code></td>
+                <td>/grindstone</td>
+                <td>Abrir afiladora.</td>
+            </tr>
+            <tr id="cmd-smithtable">
+                <td><code>/smithtable</code></td>
+                <td>/smithtable</td>
+                <td>Abrir mesa de herrería.</td>
+            </tr>
+            <tr id="cmd-cartographytable">
+                <td><code>/cartographytable</code></td>
+                <td>/cartographytable</td>
+                <td>Abrir mesa de cartografía.</td>
+            </tr>
+            <tr id="cmd-disposal">
+                <td>
+                    <code>/disposal</code><br>
+                    <code class="cmd-alias">/trash</code>
+                </td>
+                <td>/disposal</td>
+                <td>Abrir papelera de reciclaje.</td>
+            </tr>
+            <tr id="cmd-hat">
+                <td><code>/hat</code></td>
+                <td>/hat</td>
+                <td>Poner item en mano como sombrero.</td>
+            </tr>
+            <tr id="cmd-skull">
+                <td><code>/skull</code></td>
+                <td>/skull &lt;nombre&gt;</td>
+                <td>Obtener cabeza de jugador.</td>
+            </tr>
+        </table>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+            </svg>
+            Poderes y Administración
+        </h2>
+        <table class="cmd-table">
+            <tr>
+                <th width="25%">Comando</th>
+                <th width="35%">Uso</th>
+                <th>Descripción</th>
+            </tr>
+            <tr id="cmd-fly">
+                <td><code>/fly</code></td>
+                <td>/fly [jugador]</td>
+                <td>Activar/Desactivar vuelo.</td>
+            </tr>
+            <tr id="cmd-flyspeed">
+                <td><code>/flyspeed</code></td>
+                <td>/flyspeed &lt;1-10&gt;</td>
+                <td>Cambiar velocidad de vuelo.</td>
+            </tr>
+            <tr id="cmd-god">
+                <td><code>/god</code></td>
+                <td>/god [jugador]</td>
+                <td>Modo invencible (sin daño).</td>
+            </tr>
+            <tr id="cmd-heal">
+                <td><code>/heal</code></td>
+                <td>/heal [jugador]</td>
+                <td>Restaurar vida al 100%.</td>
+            </tr>
+            <tr id="cmd-feed">
+                <td>
+                    <code>/feed</code><br>
+                    <code class="cmd-alias">/eat</code>
+                </td>
+                <td>/feed [jugador]</td>
+                <td>Restaurar hambre al 100%.</td>
+            </tr>
+            <tr id="cmd-ci">
+                <td><code>/ci</code></td>
+                <td>/ci [jugador]</td>
+                <td>Limpiar inventario completo.</td>
+            </tr>
+            <tr id="cmd-ptime">
+                <td><code>/ptime</code></td>
+                <td>/ptime &lt;día|noche|reset&gt;</td>
+                <td>Cambiar hora visual personal.</td>
+            </tr>
+            <tr id="cmd-day">
+                <td>
+                    <code>/day</code><br>
+                    <code class="cmd-alias">/night</code>
+                </td>
+                <td>/day</td>
+                <td>Cambiar hora global del mundo.</td>
+            </tr>
+            <tr id="cmd-sun">
+                <td>
+                    <code>/sun</code><br>
+                    <code class="cmd-alias">/rain</code>
+                </td>
+                <td>/sun</td>
+                <td>Cambiar clima global.</td>
+            </tr>
+            <tr id="cmd-thor">
+                <td>
+                    <code>/thor</code><br>
+                    <code class="cmd-alias">/lightning</code>
+                </td>
+                <td>/thor [jugador]</td>
+                <td>Lanzar rayo en la mira o a jugador.</td>
+            </tr>
+            <tr id="cmd-sudo">
+                <td><code>/sudo</code></td>
+                <td>/sudo &lt;jugador&gt; &lt;cmd&gt;</td>
+                <td>Forzar jugador a ejecutar comando.</td>
+            </tr>
+            <tr id="cmd-voltycore">
+                <td><code>/voltycore</code></td>
+                <td>/voltycore reload</td>
+                <td>Recargar configuración.</td>
+            </tr>
+        </table>
+
+        <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S19.67 9 20.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+            </svg>
+            Modos de Juego
+        </h2>
+        <table class="cmd-table">
+            <tr>
+                <th width="25%">Comando</th>
+                <th width="35%">Uso</th>
+                <th>Descripción</th>
+            </tr>
+            <tr id="cmd-gmc">
+                <td><code>/gmc</code></td>
+                <td>/gmc [jugador]</td>
+                <td>Modo Creativo.</td>
+            </tr>
+            <tr id="cmd-gms">
+                <td><code>/gms</code></td>
+                <td>/gms [jugador]</td>
+                <td>Modo Supervivencia.</td>
+            </tr>
+            <tr id="cmd-gma">
+                <td><code>/gma</code></td>
+                <td>/gma [jugador]</td>
+                <td>Modo Aventura.</td>
+            </tr>
+            <tr id="cmd-gmsp">
+                <td><code>/gmsp</code></td>
+                <td>/gmsp [jugador]</td>
+                <td>Modo Espectador.</td>
+            </tr>
+        </table>
+
+        <footer>
+            <p>&copy; 2026 Developed by <a href="https://lutukisolo.site" class="footer-link"
+                    target="_blank">LutukiSolo</a> for VoltyMC. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltyCore - Generador de Permisos</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body {
+            display: block;
+            
+            background-color: var(--bg-body);
+            overflow-y: auto;
+        }
+
+        .wizard-container {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 4rem 2rem;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .wizard-step {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .wizard-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        
+        .input-large {
+            width: 100%;
+            max-width: 400px;
+            padding: 1rem;
+            font-size: 1.2rem;
+            background: rgba(9, 9, 11, 0.5);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .input-large:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        
+        .perm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 1rem;
+            text-align: left;
+            max-height: 50vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            
+            margin: 2rem 0;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .perm-check-item {
+            background: var(--bg-body);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .perm-check-item:hover {
+            border-color: var(--accent);
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .perm-check-item.selected {
+            background: rgba(74, 222, 128, 0.2);
+            border-color: var(--accent);
+        }
+
+        
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--text-muted);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .perm-check-item.selected .custom-checkbox {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .custom-checkbox::after {
+            content: '✓';
+            color: #0f172a;
+            font-weight: bold;
+            display: none;
+        }
+
+        .perm-check-item.selected .custom-checkbox::after {
+            display: block;
+        }
+
+        .perm-label-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .perm-label-desc {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .perm-label-code {
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            word-break: break-all;
+            
+        }
+
+        
+        .output-box {
+            background: #000;
+            font-family: var(--font-code);
+            color: #a7f3d0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+            width: 100%;
+            word-wrap: break-word;
+            margin: 2rem 0;
+            font-size: 1rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .output-box:hover {
+            border-color: var(--accent);
+            background: #050505;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #fbbf24;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #0f172a;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 222, 128, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+
+        .btn-secondary:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <a href="permissions.html"
+        style="position: absolute; top: 2rem; left: 2rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5" />
+            <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Volver a Permisos
+    </a>
+
+    <div class="wizard-container">
+
+        
+        <div id="step-1" class="wizard-step active">
+            <h1>Generador de Permisos</h1>
+            <p style="margin-bottom: 2rem; color: var(--text-muted);">Configura grupos de permisos de forma rápida y
+                sencilla.</p>
+
+            <label for="rankName" style="display:block; margin-bottom:1rem; font-weight:600;">¿Para qué rango quieres
+                configurar los permisos?</label>
+            <input type="text" id="rankName" class="input-large" placeholder="Ej: vip, admin, default"
+                autocomplete="off">
+            <br>
+            <button id="btn-step1-next" class="btn-primary">Continuar</button>
+        </div>
+
+        
+        <div id="step-2" class="wizard-step">
+            <h1>Editando grupo <span id="displayRankName" style="color:var(--accent);">...</span></h1>
+            <p style="color: var(--text-muted);">Selecciona los permisos que deseas añadir.</p>
+
+            <div class="perm-grid" id="permGrid">
+                
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; width: 100%;">
+                <button id="btn-step2-back" class="btn-secondary">Atrás</button>
+                <button id="btn-step2-generate" class="btn-primary">Generar Comandos</button>
+            </div>
+        </div>
+
+        
+        <div id="step-3" class="wizard-step">
+            <h1 style="color: #4ade80; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Comando generado correctamente
+            </h1>
+
+            <div id="resultOutput" class="output-box" title="Haz clic para copiar">
+                
+            </div>
+
+            <div class="warning-box">
+                <strong>IMPORTANTE:</strong> Si VoltyCore y LuckPerms no está instalado en el servidor o hay algo que
+                bloquea los comandos de luckperms en consola este comando no funcionará. Aparte el comando solo se puede
+                utilizar desde la consola.
+            </div>
+
+            <br><br>
+            <button id="btn-step3-reset" class="btn-secondary">Volver al inicio</button>
+        </div>
+
+    </div>
+
+    
+    <script src="script.js"></script>
+    <script src="generator.js"></script>
+</body>
+
+</html>
